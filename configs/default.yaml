@@ -1,0 +1,37 @@
+seed: 42
+
+dataset:
+  name: "hai-23.05"
+  repo: "icsdataset/hai"
+  commit: "2a814ce"
+  remote_dir: "hai-23.05"
+  raw_dir: "data/raw/hai-23.05"
+  processed_dir: "data/processed/hai-23.05"
+  samples_dir: "samples"
+  chunk_size: 100000
+  parquet_compression: "zstd"
+  # Only the 86 main SCADA files (exclude 225-tag HAIEnd DCS end-* files)
+  files:
+    - "hai-train1.csv"
+    - "hai-train2.csv"
+    - "hai-train3.csv"
+    - "hai-train4.csv"
+    - "hai-test1.csv"
+    - "hai-test2.csv"
+    - "label-test1.csv"
+    - "label-test2.csv"
+  train_files:
+    - "hai-train1.csv"
+    - "hai-train2.csv"
+    - "hai-train3.csv"
+    - "hai-train4.csv"
+  test_pairs:
+    test1:
+      data: "hai-test1.csv"
+      label: "label-test1.csv"
+    test2:
+      data: "hai-test2.csv"
+      label: "label-test2.csv"
+  # Cross-check hash from official NSR metadata (KISTI DOI: 10.22711/idr/978)
+  known_sha256:
+    hai-train1.csv: "53007b0ba604fbf338e7ac2e08cd81d874b5d1388f3aecb213ddcba5bf2bec4a"
