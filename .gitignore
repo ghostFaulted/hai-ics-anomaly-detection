@@ -1,0 +1,25 @@
+# Environments & Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Data & ML artifacts (never commit to Git)
+data/
+artifacts/
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.parquet
+*.csv
+!samples/*.csv
+!samples/*.parquet
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
