@@ -6,9 +6,9 @@ __pycache__/
 .ruff_cache/
 
 # Data & ML artifacts (never commit to Git)
-data/
-artifacts/
-outputs/
+/data/
+/artifacts/
+/outputs/
 *.pt
 *.pth
 *.ckpt

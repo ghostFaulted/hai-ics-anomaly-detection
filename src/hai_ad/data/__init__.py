@@ -1,0 +1,1 @@
+"""Data download, validation, ingestion, and windowing utilities."""

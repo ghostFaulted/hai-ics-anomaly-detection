@@ -35,3 +35,24 @@ dataset:
   # Cross-check hash from official NSR metadata (KISTI DOI: 10.22711/idr/978)
   known_sha256:
     hai-train1.csv: "53007b0ba604fbf338e7ac2e08cd81d874b5d1388f3aecb213ddcba5bf2bec4a"
+
+split:
+  train_ratio: 0.80        # First 80% of each hai-train* file -> train_normal
+  # Gap of length `window_size` is dropped between train_normal and val_normal
+
+windowing:
+  window_size: 60          # 60 s causal context at 1 Hz
+  train_stride: 5          # Subsample overlapping train windows for faster epochs
+  eval_stride: 1           # Exact 1 Hz scoring on val/test
+
+baselines:
+  pca:
+    variance_ratio: 0.95
+  ridge_ar:
+    lags: [1, 2, 3, 5, 10, 30]
+    alphas: [1.0, 10.0, 100.0, 1000.0, 10000.0]   # Tuned strictly on val_normal MSE
+  isolation_forest:
+    n_estimators: 200
+    max_samples: 100000    # Deterministic subsample from train_normal for CPU runtime
+    contamination: "auto"
+  threshold_quantile: 0.999   # Unsupervised threshold calibrated on val_normal ONLY
