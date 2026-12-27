@@ -45,7 +45,7 @@ class SlidingWindowDataset(Dataset[tuple[torch.Tensor, torch.Tensor]]):
         self.end_idxs = np.concatenate(end_idxs) if end_idxs else np.empty(0, dtype=np.int32)
 
     def __len__(self) -> int:
-        return int(len(self.end_idxs))
+        return len(self.end_idxs)
 
     def __getitem__(self, idx: int) -> tuple[torch.Tensor, torch.Tensor]:
         s_idx = int(self.split_ids[idx])

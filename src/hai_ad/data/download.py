@@ -143,7 +143,7 @@ def discover_repo_dir(repo: str, commit: str, remote_dir: str) -> list[dict[str,
     with _http_open(url, headers={"Accept": "application/vnd.github+json"}, timeout=30) as resp:
         items = json.loads(resp.read().decode("utf-8"))
     if not isinstance(items, list):
-        raise RuntimeError(f"Unexpected GitHub API response for {url}")
+        raise TypeError(f"Unexpected GitHub API response for {url}")
     return items
 
 

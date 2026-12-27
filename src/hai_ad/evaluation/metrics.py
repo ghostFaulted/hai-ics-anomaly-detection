@@ -42,7 +42,12 @@ def compute_binary_metrics(
     # Theoretical upper bound (reported separately as oracle, NEVER used for tuning!)
     prec_curve, rec_curve, thr_curve = precision_recall_curve(y_true, scores, pos_label=1)
     denom = prec_curve[:-1] + rec_curve[:-1]
-    f1_curve = np.where(denom > 0, 2.0 * prec_curve[:-1] * rec_curve[:-1] / denom, 0.0)
+    f1_curve = np.divide(
+        2.0 * prec_curve[:-1] * rec_curve[:-1],
+        denom,
+        out=np.zeros_like(denom, dtype=np.float64),
+        where=denom > 0,
+    )
     best_idx = int(np.argmax(f1_curve))
     oracle_f1 = float(f1_curve[best_idx])
     oracle_thr = float(thr_curve[best_idx])
