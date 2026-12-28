@@ -194,24 +194,31 @@ def _save_tables(rows: list[dict[str, Any]], out_dir: Path) -> None:
 
 
 def _plot_training_curves(figures_dir: Path) -> None:
+    color_map = {
+        "lstm_ae": "#1f77b4",
+        "lstm_vae": "#ff7f0e",
+        "lstm_vae_b0005": "#2ca02c",
+        "lstm_vae_b0005_l64": "#d62728",
+    }
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.8))
-    for _, run_str, _, label in NEURAL_RUNS:
+    for run_key, run_str, _, label in NEURAL_RUNS:
         hist_path = Path(run_str) / "history.json"
         if not hist_path.exists():
             continue
         hist = json.loads(hist_path.read_text(encoding="utf-8"))
         ep = [h["epoch"] for h in hist]
-        line = ax1.plot(ep, [h["val_recon"] for h in hist], label=f"{label} (val)", linewidth=2.0)[0]
+        col = color_map.get(run_key)
+        ax1.plot(ep, [h["val_recon"] for h in hist], color=col, label=f"{label} (val)", linewidth=2.0)
         ax1.plot(
             ep,
             [h["train_recon"] for h in hist],
             linestyle="--",
-            alpha=0.65,
-            color=line.get_color(),
+            alpha=0.6,
+            color=col,
             linewidth=1.3,
         )
         if any(h["val_kl"] > 0 for h in hist):
-            ax2.plot(ep, [h["val_kl"] for h in hist], label=f"{label} (val)", linewidth=2.0)
+            ax2.plot(ep, [h["val_kl"] for h in hist], color=col, label=f"{label} (val)", linewidth=2.0)
 
     ax1.set_title("Reconstruction MSE (solid=val_normal, dashed=train_normal)")
     ax1.set_xlabel("Epoch")

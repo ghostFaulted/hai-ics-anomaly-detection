@@ -88,6 +88,13 @@ def main() -> None:
     args = parse_args()
     device = _resolve_device(args.device)
 
+    for required_path in (args.preprocessor, args.checkpoint):
+        if not required_path.exists():
+            raise SystemExit(
+                f"Missing required file: {required_path}\n"
+                "Run: uv run python scripts/download_model.py"
+            )
+
     prep = FeaturePreprocessor.load(args.preprocessor)
     thr_path = args.threshold_file or (args.checkpoint.parent / "threshold.json")
     thr_meta: dict = {}
